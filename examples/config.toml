@@ -1,0 +1,567 @@
+# control-center — Desktop Configuration (niri / Wayland)
+# Copy to ~/.config/control-center/config.toml
+# Reload live with: control-center reload
+# Tune Liquid Glass live with: control-center set-glass 0.0..1.0
+
+[appearance]
+# "dark", "light", or "auto"
+theme = "dark"
+# iOS 27 continuous Liquid Glass material slider:
+#   0.0 = Ultra-Clear (high refraction, luminous water-like glass)
+#   0.46 = iOS 27 Default (balanced legibility & depth)
+#   1.0 = Fully Tinted (frosted high-opacity surface)
+liquid_glass_tint = 0.46
+blur_radius = 1.15
+refraction = 1.0
+dispersion = 0.65
+reduce_transparency = false
+increase_contrast = false
+# Continuous-curvature superellipse exponent (4.4 matches Apple squircles)
+corner_curvature = 4.4
+backdrop_dim = 0.22
+# Optional custom TTF/OTF font (auto-detects Inter -> Cantarell -> Noto -> DejaVu)
+# font_path = "/usr/share/fonts/opentype/inter/Inter-Medium.otf"
+# Optional wallpaper for fallback/demo backdrop
+# wallpaper_path = "/home/user/Pictures/wallpaper.jpg"
+# Request native compositor blur via ext-background-effect-v1 (supported by niri 26.04+)
+compositor_blur = true
+# Capture a one-shot output snapshot via wlr-screencopy before opening for live refraction
+screencopy_refraction = true
+
+[layout]
+# "auto", "desktop", or "phone"
+mode = "auto"
+columns = 4
+panel_width = 396.0
+# "top-right", "top-left", "top-center", or "fullscreen"
+anchor = "top-right"
+top_margin = 14.0
+side_margin = 14.0
+tile_gap = 14.0
+show_status_bar = true
+show_page_rail = true
+show_power_button = true
+show_add_button = true
+touch_mode = false
+touch_min_target = 48.0
+monitor = "primary"
+dismiss_on_outside_tap = true
+
+[animation]
+open_stiffness = 340.0
+open_damping = 30.0
+snap_stiffness = 380.0
+snap_damping = 34.0
+morph_stiffness = 360.0
+morph_damping = 31.0
+slider_rubber_band = true
+reduced_motion = false
+
+[triggers]
+enabled = true
+# Any combination of "top-left", "top-center", "top-right"
+edges = ["top-right", "top-center", "top-left"]
+width = 160
+height = 10
+swipe_threshold = 34.0
+# Optional per-edge opening page (0 = Favorites, 1 = Media, 2 = Glass & System, 3 = Connectivity)
+top_left_page = 0
+top_center_page = 1
+top_right_page = 0
+show_grabber_pill = false
+
+[status_bar]
+enabled = true
+height = 36
+reserve_space = true
+# Set true to paint a translucent Liquid Glass bar background (pairs with niri blur)
+glass_background = false
+show_clock = true
+show_focus_icon = true
+show_dynamic_island = false
+show_signal = true
+show_wifi = true
+show_battery = true
+# Renders the percentage right inside the iOS 27 battery pill with dynamic colours:
+#   Charging -> Green (#30D158) + bolt | Low Power -> Yellow (#FFD60A)
+#   <= 20%   -> Red (#FF453A)          | Normal    -> White (dark) / Charcoal (light)
+show_battery_percentage = true
+battery_low_threshold = 0.20
+tap_to_open = true
+# Optional macOS-style menu bar on wider displays (>= macos_menu_min_width logical px)
+show_macos_menu = true
+macos_menu_min_width = 900
+macos_menu_app_name = "Desktop"
+
+[[status_bar.macos_menu_items]]
+label = "File"
+
+[[status_bar.macos_menu_items]]
+label = "Edit"
+
+[[status_bar.macos_menu_items]]
+label = "View"
+
+[[status_bar.macos_menu_items]]
+label = "Window"
+
+[[status_bar.macos_menu_items]]
+label = "Help"
+
+[backends]
+audio = true
+brightness = true
+network = true
+bluetooth = true
+media = true
+power = true
+poll_interval_ms = 2000
+demo_mode = false
+
+# Example custom Focus modes (appear when tapping the Focus pill)
+[[focus_modes]]
+id = "dnd"
+label = "Do Not Disturb"
+icon = "moon"
+color = "#5E5CE6"
+on_cmd = "makoctl mode -a do-not-disturb || true"
+off_cmd = "makoctl mode -r do-not-disturb || true"
+
+[[focus_modes]]
+id = "personal"
+label = "Personal"
+icon = "person"
+color = "#BF5AF2"
+
+[[focus_modes]]
+id = "work"
+label = "Work"
+icon = "briefcase"
+color = "#30D158"
+
+[[focus_modes]]
+id = "sleep"
+label = "Sleep"
+icon = "bed"
+color = "#32ADE6"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Pages & Configurable Controls
+# Sizes: 1x1 (circle), 2x1 (pill), 1x2 (vertical slider), 2x2 (cluster/card), 4x1 (wide bar)
+# Kinds: connectivity, media, focus, brightness, volume, liquid-glass, slider,
+#        toggle, button, stat, power, dark-mode, theme-toggle, reduce-transparency,
+#        rotation-lock, screen-mirror, airplane, wifi, bluetooth, hotspot, airdrop, flashlight
+# ─────────────────────────────────────────────────────────────────────────────
+
+[[pages]]
+id = "favorites"
+label = "Favorites"
+icon = "heart"
+
+[[pages.controls]]
+id = "connectivity"
+kind = "connectivity"
+label = "Connectivity"
+icon = "antenna"
+width = 2
+height = 2
+col = 0
+row = 0
+
+[[pages.controls]]
+id = "media"
+kind = "media"
+label = "Now Playing"
+icon = "music"
+width = 2
+height = 2
+col = 2
+row = 0
+
+[[pages.controls]]
+id = "rotation"
+kind = "rotation-lock"
+label = "Lock Rotation"
+icon = "rotation-lock"
+active_color = "#FF453A"
+width = 1
+height = 1
+col = 0
+row = 2
+
+[[pages.controls]]
+id = "mirror"
+kind = "screen-mirror"
+label = "Mirror"
+icon = "mirror"
+active_color = "#0A84FF"
+width = 1
+height = 1
+col = 1
+row = 2
+
+[[pages.controls]]
+id = "focus"
+kind = "focus"
+label = "Focus"
+icon = "moon"
+active_color = "#5E5CE6"
+width = 2
+height = 1
+col = 0
+row = 3
+
+[[pages.controls]]
+id = "brightness"
+kind = "brightness"
+label = "Display"
+icon = "sun"
+orientation = "vertical"
+min = 0.0
+max = 1.0
+step = 0.01
+default_value = 0.72
+width = 1
+height = 2
+col = 2
+row = 2
+
+[[pages.controls]]
+id = "volume"
+kind = "volume"
+label = "Sound"
+icon = "speaker"
+orientation = "vertical"
+min = 0.0
+max = 1.0
+step = 0.01
+default_value = 0.58
+width = 1
+height = 2
+col = 3
+row = 2
+
+[[pages.controls]]
+id = "flashlight"
+kind = "flashlight"
+label = "Torch"
+icon = "flashlight"
+active_color = "#FFFFFF"
+width = 1
+height = 1
+col = 0
+row = 4
+
+[[pages.controls]]
+id = "timer"
+kind = "button"
+label = "Timer"
+icon = "timer"
+command = "gnome-clocks || true"
+close_on_tap = true
+width = 1
+height = 1
+col = 1
+row = 4
+
+[[pages.controls]]
+id = "calculator"
+kind = "button"
+label = "Calc"
+icon = "calculator"
+command = "gnome-calculator || true"
+close_on_tap = true
+width = 1
+height = 1
+col = 2
+row = 4
+
+[[pages.controls]]
+id = "screenshot"
+kind = "button"
+label = "Capture"
+icon = "camera"
+command = "niri msg action screenshot || grim || true"
+close_on_tap = true
+width = 1
+height = 1
+col = 3
+row = 4
+
+[[pages.controls]]
+id = "dark-mode"
+kind = "dark-mode"
+label = "Dark Mode"
+icon = "contrast"
+active_color = "#32ADE6"
+width = 1
+height = 1
+col = 0
+row = 5
+
+[[pages.controls]]
+id = "battery"
+kind = "stat"
+stat_key = "battery"
+label = "Battery"
+icon = "battery"
+color = "#30D158"
+width = 1
+height = 1
+col = 1
+row = 5
+
+# Example custom toggle backed by arbitrary shell commands:
+[[pages.controls]]
+id = "caffeine"
+kind = "toggle"
+label = "Caffeine"
+icon = "cup"
+active_color = "#FF9F0A"
+toggle_cmd = "pkill -x hypridle || (hypridle &)"
+state_cmd = "! pgrep -x hypridle >/dev/null"
+width = 1
+height = 1
+col = 2
+row = 5
+
+[[pages.controls]]
+id = "power"
+kind = "power"
+label = "Power"
+icon = "power"
+width = 1
+height = 1
+col = 3
+row = 5
+
+[[pages]]
+id = "media-page"
+label = "Now Playing"
+icon = "music"
+
+[[pages.controls]]
+id = "media-large"
+kind = "media"
+label = "Now Playing"
+icon = "music"
+width = 4
+height = 2
+col = 0
+row = 0
+
+[[pages.controls]]
+id = "volume-wide"
+kind = "volume"
+label = "Volume"
+icon = "speaker"
+orientation = "horizontal"
+min = 0.0
+max = 1.0
+step = 0.01
+default_value = 0.58
+show_value = true
+width = 4
+height = 1
+col = 0
+row = 2
+
+# Example custom shell-command slider (e.g., keyboard backlight, gamma, fan speed):
+[[pages.controls]]
+id = "warmth"
+kind = "slider"
+label = "Night Warmth"
+icon = "sun"
+color = "#FF9F0A"
+orientation = "horizontal"
+min = 2500.0
+max = 6500.0
+step = 100.0
+default_value = 4500.0
+show_value = true
+get_cmd = "cat /tmp/cc-warmth 2>/dev/null || echo 4500"
+set_cmd = "echo {value} > /tmp/cc-warmth"
+width = 4
+height = 1
+col = 0
+row = 3
+
+[[pages]]
+id = "appearance"
+label = "Glass & System"
+icon = "sliders"
+
+[[pages.controls]]
+id = "glass-tint"
+kind = "liquid-glass"
+label = "Liquid Glass"
+sublabel = "Clear  ↔  Tinted"
+icon = "sparkle"
+orientation = "horizontal"
+min = 0.0
+max = 1.0
+step = 0.01
+default_value = 0.46
+show_value = true
+width = 4
+height = 1
+col = 0
+row = 0
+
+[[pages.controls]]
+id = "brightness-wide"
+kind = "brightness"
+label = "Display"
+icon = "sun"
+orientation = "horizontal"
+min = 0.0
+max = 1.0
+step = 0.01
+default_value = 0.72
+show_value = true
+width = 4
+height = 1
+col = 0
+row = 1
+
+[[pages.controls]]
+id = "theme-toggle"
+kind = "theme-toggle"
+label = "Appearance"
+icon = "contrast"
+active_color = "#0A84FF"
+width = 2
+height = 1
+col = 0
+row = 2
+
+[[pages.controls]]
+id = "reduce-trans"
+kind = "reduce-transparency"
+label = "Frosted"
+icon = "layers"
+active_color = "#BF5AF2"
+width = 2
+height = 1
+col = 2
+row = 2
+
+[[pages.controls]]
+id = "stat-cpu"
+kind = "stat"
+stat_key = "cpu"
+label = "CPU"
+icon = "cpu"
+color = "#0A84FF"
+width = 2
+height = 1
+col = 0
+row = 3
+
+[[pages.controls]]
+id = "stat-ram"
+kind = "stat"
+stat_key = "ram"
+label = "Memory"
+icon = "memory"
+color = "#30D158"
+width = 2
+height = 1
+col = 2
+row = 3
+
+[[pages.controls]]
+id = "stat-temp"
+kind = "stat"
+stat_key = "temp"
+label = "Temp"
+icon = "thermo"
+color = "#FF9F0A"
+width = 2
+height = 1
+col = 0
+row = 4
+
+[[pages.controls]]
+id = "stat-bat"
+kind = "stat"
+stat_key = "battery"
+label = "Battery"
+icon = "battery"
+color = "#30D158"
+width = 2
+height = 1
+col = 2
+row = 4
+
+[[pages]]
+id = "connectivity-page"
+label = "Connectivity"
+icon = "antenna"
+
+[[pages.controls]]
+id = "p-airplane"
+kind = "airplane"
+label = "Airplane Mode"
+icon = "airplane"
+active_color = "#FF9F0A"
+width = 2
+height = 1
+col = 0
+row = 0
+
+[[pages.controls]]
+id = "p-hotspot"
+kind = "hotspot"
+label = "Hotspot"
+icon = "hotspot"
+active_color = "#30D158"
+width = 2
+height = 1
+col = 2
+row = 0
+
+[[pages.controls]]
+id = "p-wifi"
+kind = "wifi"
+label = "Wi-Fi"
+icon = "wifi"
+active_color = "#0A84FF"
+width = 2
+height = 1
+col = 0
+row = 1
+
+[[pages.controls]]
+id = "p-bt"
+kind = "bluetooth"
+label = "Bluetooth"
+icon = "bluetooth"
+active_color = "#0A84FF"
+width = 2
+height = 1
+col = 2
+row = 1
+
+[[pages.controls]]
+id = "p-airdrop"
+kind = "airdrop"
+label = "AirDrop"
+icon = "airdrop"
+active_color = "#0A84FF"
+width = 2
+height = 1
+col = 0
+row = 2
+
+[[pages.controls]]
+id = "p-vpn"
+kind = "toggle"
+label = "VPN"
+sublabel = "Custom VPN"
+icon = "shield"
+active_color = "#5E5CE6"
+width = 2
+height = 1
+col = 2
+row = 2

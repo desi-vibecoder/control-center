@@ -1,0 +1,51 @@
+# Maintainer: desi-vibecoder
+pkgname=control-center
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="iOS 27 Liquid Glass Control Center for Wayland (niri / layer-shell) built with Rust and wgpu"
+arch=('x86_64' 'aarch64')
+url="https://github.com/desi-vibecoder/control-center"
+license=('MIT')
+depends=('wayland' 'libxkbcommon' 'vulkan-icd-loader' 'glibc')
+makedepends=('cargo' 'pkgconf')
+optdepends=(
+    'niri: Wayland compositor with ext-background-effect-v1 blur and layer rules'
+    'inter-font: Recommended SF-like typeface'
+    'wireplumber: PipeWire volume control (wpctl)'
+    'brightnessctl: Display backlight control'
+    'networkmanager: Wi-Fi, hotspot, and airplane mode (nmcli)'
+    'bluez-utils: Bluetooth control (bluetoothctl)'
+    'playerctl: MPRIS Now Playing metadata and transport controls'
+)
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+prepare() {
+    cd "$pkgname-$pkgver"
+    export RUSTUP_TOOLCHAIN=stable
+    cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+}
+
+build() {
+    cd "$pkgname-$pkgver"
+    export RUSTUP_TOOLCHAIN=stable
+    export CARGO_TARGET_DIR=target
+    cargo build --frozen --release
+}
+
+check() {
+    cd "$pkgname-$pkgver"
+    export RUSTUP_TOOLCHAIN=stable
+    cargo test --frozen --release
+}
+
+package() {
+    cd "$pkgname-$pkgver"
+    install -Dm755 "target/release/$pkgname" "$pkgdir/usr/bin/$pkgname"
+    install -Dm644 "LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+    install -Dm644 "README.md" "$pkgdir/usr/share/doc/$pkgname/README.md"
+    install -Dm644 "examples/config.toml" "$pkgdir/usr/share/doc/$pkgname/config.toml"
+    install -Dm644 "examples/config-iphone-7.toml" "$pkgdir/usr/share/doc/$pkgname/config-iphone-7.toml"
+    install -Dm644 "packaging/niri/control-center.kdl" "$pkgdir/usr/share/doc/$pkgname/control-center.kdl"
+    install -Dm644 "packaging/systemd/control-center.service" "$pkgdir/usr/lib/systemd/user/control-center.service"
+}

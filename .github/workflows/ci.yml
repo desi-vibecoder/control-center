@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Wayland & Vulkan dev libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwayland-dev libxkbcommon-dev libvulkan-dev libegl-dev libgl-dev libx11-dev libxcursor-dev libxi-dev libxrandr-dev pkg-config fonts-inter
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+      - name: Cargo test
+        run: cargo test --locked || cargo test
+      - name: Cargo build (release)
+        run: cargo build --release

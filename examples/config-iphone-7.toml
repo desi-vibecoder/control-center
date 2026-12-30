@@ -1,0 +1,78 @@
+# control-center — Portrait Touch-First Config (iPhone 7 / Orchard Linux ARM + niri + idock)
+
+[appearance]
+theme = "dark"
+liquid_glass_tint = 0.44
+blur_radius = 1.0
+refraction = 0.95
+dispersion = 0.55
+reduce_transparency = false
+increase_contrast = false
+corner_curvature = 4.4
+backdrop_dim = 0.25
+compositor_blur = true
+screencopy_refraction = true
+
+[layout]
+mode = "phone"
+columns = 4
+panel_width = 390.0
+anchor = "fullscreen"
+top_margin = 26.0
+side_margin = 16.0
+tile_gap = 14.0
+show_status_bar = true
+show_page_rail = true
+show_power_button = true
+show_add_button = true
+touch_mode = true
+touch_min_target = 48.0
+monitor = "primary"
+dismiss_on_outside_tap = true
+
+[animation]
+open_stiffness = 320.0
+open_damping = 28.0
+snap_stiffness = 360.0
+snap_damping = 32.0
+morph_stiffness = 340.0
+morph_damping = 30.0
+slider_rubber_band = true
+reduced_motion = false
+
+[triggers]
+enabled = true
+edges = ["top-right", "top-left", "top-center"]
+width = 120
+height = 18
+swipe_threshold = 28.0
+top_left_page = 0
+top_center_page = 1
+top_right_page = 0
+show_grabber_pill = true
+
+[status_bar]
+enabled = true
+height = 42
+reserve_space = true
+glass_background = false
+show_clock = true
+show_focus_icon = true
+show_dynamic_island = true
+show_signal = true
+show_wifi = true
+show_battery = true
+show_battery_percentage = true
+battery_low_threshold = 0.20
+tap_to_open = true
+show_macos_menu = false
+
+[backends]
+audio = true
+brightness = true
+network = true
+bluetooth = true
+media = true
+power = true
+poll_interval_ms = 3000
+demo_mode = false

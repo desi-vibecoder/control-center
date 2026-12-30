@@ -1,0 +1,16 @@
+// Include in ~/.config/niri/config.kdl
+spawn-at-startup "control-center"
+
+// Native niri 26.04+ background blur (when screencopy refraction is disabled)
+layer-rule {
+    match namespace="^control-center$"
+    background-effect {
+        blur true
+        xray false
+    }
+}
+
+binds {
+    Mod+C { spawn "control-center" "toggle"; }
+    Mod+Shift+C { spawn "control-center" "toggle" "--page" "2"; }
+}
